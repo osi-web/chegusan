@@ -1,73 +1,56 @@
-# 🥪 Chegusan
+**Español** · [English](README.en.md)
 
-**Sanguchería de Mar del Plata — demo de pedidos online con menú QR.**
+# Chegusan
 
-Web de una sandwichería con catálogo, carrito, checkout que arma el pedido por
-WhatsApp, páginas de menú por local (para códigos QR) y mapa de sucursales.
+Demo de pedidos online para una sanguchería con varias sucursales: catálogo, carrito y un pedido que llega armado por WhatsApp al local elegido.
 
-> ⚠️ **Demo de portfolio.** _Chegusan_ es una **marca ficticia**; los precios,
-> teléfonos y sucursales son de ejemplo. No representa a ningún comercio real.
+**[Abrir la demo](https://chegusan.vercel.app)**
 
----
+![Portada de Chegusan](docs/portada.jpg)
 
-## Stack
+> Chegusan es una marca ficticia. Los precios, teléfonos y sucursales son de ejemplo.
 
-- **[Next.js 16](https://nextjs.org)** — App Router + React Server Components
-- **React 19** + **TypeScript**
-- **[Tailwind CSS v4](https://tailwindcss.com)** — configuración CSS-first (`@theme`)
-- **[Leaflet](https://leafletjs.com)** + **OpenStreetMap** — mapa de locales (sin API key)
-- Deploy pensado para **[Vercel](https://vercel.com)**
+## Qué hace
 
-## Funcionalidades
+- **Catálogo** agrupado por categoría.
+- **Carrito** que se conserva al cerrar la página.
+- **Pedido por WhatsApp:** valida los datos, arma el mensaje con productos, total y dirección, y lo dirige a la sucursal elegida.
+- **Menú por sucursal** en `/local/[id]`, pensado para el código QR de cada local.
+- **Mapa** con todas las sucursales.
 
-- 🏠 **Landing** con hero, destacados y sección "quiénes somos"
-- 🍔 **Catálogo** de productos agrupado por categoría
-- 🛒 **Carrito** persistente (`localStorage`) con drawer lateral usando el
-  elemento nativo `<dialog>` (foco atrapado, `Esc` y `::backdrop` gratis)
-- 📲 **Checkout → WhatsApp**: valida los datos y abre un `wa.me` con el pedido
-  formateado, enrutado al local elegido
-- 🔳 **Menú QR por local** en `/local/[id]` (páginas estáticas por sucursal)
-- 🗺️ **Mapa** de locales con Leaflet + OpenStreetMap
+## Decisiones técnicas
 
-## Correr en local
+- **Lo justo de JavaScript.** Las páginas son Server Components; solo son de cliente las partes interactivas, como el carrito, el formulario y el mapa.
+- **HTML nativo antes que librerías.** El carrito usa `<dialog>` y el formulario, la validación del navegador con `:user-invalid`.
+- **Sin servidor para el pedido.** El enlace de WhatsApp se arma en el navegador, así que no hay API ni datos guardados.
+- **Datos separados de la interfaz.** `src/lib/data.ts` expone funciones `async` con datos de ejemplo. Se pueden cambiar por una base de datos sin tocar los componentes.
+- **Mapa sin clave.** Leaflet con OpenStreetMap.
+
+## Tecnologías
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 y Leaflet. Publicada en Vercel.
+
+## Correr en tu computadora
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000).
-
-Para un build de producción:
-
-```bash
-npm run build && npm start
-```
+Abrí <http://localhost:3000>. No necesita variables de entorno.
 
 ## Estructura
 
 ```
 src/
-├─ app/
-│  ├─ layout.tsx            # layout raíz + CartProvider + fuentes
-│  ├─ page.tsx              # landing (Server Component)
-│  ├─ productos/            # catálogo
-│  ├─ checkout/             # formulario → WhatsApp
-│  ├─ locales/              # mapa + lista de locales
-│  └─ local/[id]/           # menú por local (destino del QR, SSG)
-├─ components/              # Navbar, Footer, ProductCard, CartDrawer, CheckoutForm, LocalesMap
-├─ context/CartContext.tsx  # estado del carrito (useReducer + localStorage)
-└─ lib/                     # tipos + capa de datos (mock async, lista para Firestore)
+├─ app/            páginas: inicio, productos, checkout, locales y local/[id]
+├─ components/     carrito, formulario, mapa, navegación y tarjetas
+├─ context/        estado del carrito (useReducer + localStorage)
+└─ lib/            tipos y datos de ejemplo
 ```
 
-## Notas de arquitectura
+## Quién la hizo
 
-- La **capa de datos** (`src/lib/data.ts`) expone funciones `async` con datos de
-  ejemplo. Están pensadas para reemplazarse por Firestore **sin tocar los
-  componentes** — misma firma, mismos tipos.
-- Las páginas son **Server Components** que traen los datos en el servidor; sólo
-  lo interactivo (carrito, formulario, mapa) es cliente.
+[Osi](https://github.com/osi-web), desarrollador web full stack en Mar del Plata. Más trabajos en [osiweb.com.ar](https://osiweb.com.ar).
 
-## Créditos
-
-- Mapa © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+Mapa © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
